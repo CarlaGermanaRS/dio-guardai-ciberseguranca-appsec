@@ -1,0 +1,26 @@
+# Checklist de Revisão AppSec — GuardAI (uso educacional e defensivo)
+
+1. Consultas e Base de Dados (SQL Injection)
+- [ ] Evitar concatenação de strings com inputs do utilizador em comandos SQL.
+- [ ] Usar consultas parametrizadas / prepared statements (ex.: placeholders ? ou %s).
+- [ ] Aplicar o princípio do menor privilégio na conta da base de dados.
+
+2. Validação e Sanitização de Entradas
+- [ ] Validar tipo, formato, tamanho e valores permitidos no servidor.
+- [ ] Rejeitar ou normalizar entradas inválidas antes de processar.
+- [ ] Não confiar apenas em validações feitas no navegador/cliente.
+
+3. Autenticação, Sessões e Autorização
+- [ ] Exigir MFA/2FA em contas administrativas e críticas.
+- [ ] Verificar permissões em cada rota/ação (prevenir IDOR / escalonamento).
+- [ ] Configurar cookies com HttpOnly, Secure e SameSite quando aplicável.
+
+4. Segredos e Configuração
+- [ ] Manter chaves de API, tokens e credenciais fora do código e do Git.
+- [ ] Usar variáveis de ambiente ou cofres de segredos com rotação periódica.
+- [ ] Desativar modos de depuração e stack traces detalhados em produção.
+
+5. Registos, Testes e Resposta
+- [ ] Sanitizar logs para não gravar senhas, tokens ou dados pessoais sensíveis.
+- [ ] Incluir verificações estáticas (SAST) e revisão humana em pull requests.
+- [ ] Documentar impacto, causa raiz e correção testada antes de fechar o alerta.
